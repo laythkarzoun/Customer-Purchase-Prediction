@@ -1,0 +1,17 @@
+digraph purchase {
+ graph [bgcolor="white",pad=.22,nodesep=.38,ranksep=.55,fontname="Helvetica",fontsize=14]
+ node [shape=box, style="rounded,filled", fontname="Helvetica",fontsize=14, color="#cae3e5",fillcolor="#eaf6f5",fontcolor="#10354a",margin="0.20,0.14"]
+ edge [color="#187c77",fontcolor="#15586b",fontname="Helvetica",fontsize=12,arrowsize=.7]
+ seed[label="Python generator\n1,000 customers"]
+ rows[label="PostgreSQL 16\nlab_customers",fillcolor="#12364b",fontcolor=white]
+ model[label="pandas + scikit-learn\nSplit, scale and fit"]
+ scores[label="PostgreSQL 16\nlab_predictions",fillcolor="#12364b",fontcolor=white]
+ report[label="Python CLI  /  --inspect\nActual vs. predicted",fillcolor="#ffeab9"]
+ {rank=same; seed; rows}
+ {rank=same; model; scores}
+ seed -> rows [label="  1   INSERT  "]
+ rows -> model [label="  2   SELECT  "]
+ model -> scores [label="  3   INSERT  "]
+ rows -> report [label="  4   Actuals  "]
+ scores -> report [label="  4   JOIN  "]
+}

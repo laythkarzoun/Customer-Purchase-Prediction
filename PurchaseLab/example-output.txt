@@ -1,0 +1,31 @@
+PostgreSQL 16.2
+01   Load synthetic customer records
+Inserted 1,000 rows into lab_customers  |  seed 42
+02   Read model inputs directly from SQL
+SELECT id, age, visits, minutes, purchased FROM lab_customers ORDER BY id
+Fetched 1000 rows in 1.504 ms
+03   Train on standardized features
+Clean rows: 1000  |  Features: age, visits, minutes
+Logistic Regression  |  train 800  |  test 200
+04   Evaluate unseen customers
+accuracy     73.50%
+precision    75.73%
+recall       73.58%
+f1           74.64%
+TN 69   FP 25   FN 28   TP 78
+05   Write results and commit
+Saved 200 predictions in lab_predictions
+06   Retrieve persisted results
+SELECT c.id, c.purchased, p.predicted, p.probability
+FROM lab_customers c JOIN lab_predictions p ON c.id = p.customer_id
+ORDER BY c.id
+ID     Actual    Predicted    P(purchase)
+4      0         1            0.6361
+9      1         1            0.9053
+24     1         1            0.8348
+27     0         1            0.5041
+33     1         1            0.8083
+40     0         1            0.5330
+41     0         0            0.4337
+49     1         1            0.9128
+Verified 147 correct out of 200 saved rows.
